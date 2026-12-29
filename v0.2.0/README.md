@@ -1,8 +1,8 @@
 # PiPulse-UU v0.2.0
 
-**光帧 · UU 远程加速插件** 基于 PiPulse（光帧）开发，使用树莓派 5 的 V3D GPU 辅助 UU 远程 Linux 被控端编码桌面视频。 这是本插件以新项目名称发布的第一版，版本号沿用前身 PiPulse-UU-V3D v0.1.0 的顺序。插件由社区独立维护，无需安装完整版 PiPulse。请自行安装 UU 并先确认可以正常远程连接。
+**光帧 · UU 远程加速插件** 基于 PiPulse（光帧）开发，使用树莓派 5 的 V3D GPU 辅助 UU 远程 Linux 被控端编码桌面视频。这是本插件以新项目名称发布的第一版，版本号沿用前身 PiPulse-UU-V3D v0.1.0 的顺序。插件由社区独立维护，无需安装完整版 PiPulse。请自行安装 UU 并先确认可以正常远程连接。
 
-**[下载树莓派 5 预编译包](https://github.com/dtta520-cpu/PiPulse-UU/raw/refs/heads/packages/v0.2.0/PiPulse-UU-v0.2.0-pi5-arm64.tar.gz)** · [下载 SHA256SUMS](https://github.com/dtta520-cpu/PiPulse-UU/raw/refs/heads/packages/v0.2.0/SHA256SUMS) · [下载源码包](https://github.com/dtta520-cpu/PiPulse-UU/raw/refs/heads/packages/v0.2.0/PiPulse-UU-v0.2.0-source.tar.gz)
+**[下载树莓派 5 预编译包](https://raw.githubusercontent.com/dtta520-cpu/PiPulse-UU/packages/v0.2.0/PiPulse-UU-v0.2.0-pi5-arm64.tar.gz)** · [下载 SHA256SUMS](https://raw.githubusercontent.com/dtta520-cpu/PiPulse-UU/packages/v0.2.0/SHA256SUMS) · [下载源码包](https://raw.githubusercontent.com/dtta520-cpu/PiPulse-UU/packages/v0.2.0/PiPulse-UU-v0.2.0-source.tar.gz)
 
 预编译包 SHA-256 为 `9f9d874bd3b54f1db8b9ff8bc74202dfa16976d5d71ce5a95c5024d82a18d62d`。
 
@@ -17,6 +17,16 @@
 ## 树莓派上怎么用
 
 在运行 UU 的普通用户下操作。下载预编译包和校验文件到同一目录，打开终端。目标目录已存在时，请先阅读包内首页的旧版迁移说明，避免覆盖运行中的插件。
+
+也可以在树莓派终端直接下载。已经手动下载的用户请跳过这段。在新建的临时目录里下载，校验和解压都在同一终端继续执行。缺少 `curl` 时，先用 `sudo apt install curl` 安装。
+
+~~~bash
+base=https://raw.githubusercontent.com/dtta520-cpu/PiPulse-UU/packages/v0.2.0
+download_dir=$(mktemp -d) &&
+  cd "$download_dir" &&
+  curl -fLO "$base/PiPulse-UU-v0.2.0-pi5-arm64.tar.gz" &&
+  curl -fLO "$base/SHA256SUMS"
+~~~
 
 ~~~bash
 sudo apt update
