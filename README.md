@@ -29,7 +29,17 @@ systemctl --user show uuremote-native.service --property=LoadState --value
 
 ## 1. 下载并自检
 
-从[下载目录](https://github.com/dtta520-cpu/PiPulse-UU/tree/packages/v0.2.0)保存 [**`PiPulse-UU-v0.2.0-pi5-arm64.tar.gz`**](https://github.com/dtta520-cpu/PiPulse-UU/raw/refs/heads/packages/v0.2.0/PiPulse-UU-v0.2.0-pi5-arm64.tar.gz) 和 [**`SHA256SUMS`**](https://github.com/dtta520-cpu/PiPulse-UU/raw/refs/heads/packages/v0.2.0/SHA256SUMS) 到同一个空目录。在该目录打开终端。GitHub 的 **Code → Download ZIP** 只含源码，使用源码请按[构建步骤](docs/BUILD.md)操作。
+从[下载目录](https://github.com/dtta520-cpu/PiPulse-UU/tree/packages/v0.2.0)保存 [**`PiPulse-UU-v0.2.0-pi5-arm64.tar.gz`**](https://raw.githubusercontent.com/dtta520-cpu/PiPulse-UU/packages/v0.2.0/PiPulse-UU-v0.2.0-pi5-arm64.tar.gz) 和 [**`SHA256SUMS`**](https://raw.githubusercontent.com/dtta520-cpu/PiPulse-UU/packages/v0.2.0/SHA256SUMS) 到同一个空目录。在该目录打开终端。GitHub 的 **Code → Download ZIP** 只含源码，使用源码请按[构建步骤](docs/BUILD.md)操作。
+
+也可以在树莓派终端直接下载。已经手动下载的用户请跳过这段。在新建的临时目录里下载，校验和解压都在同一终端继续执行。缺少 `curl` 时，先用 `sudo apt install curl` 安装。
+
+~~~bash
+base=https://raw.githubusercontent.com/dtta520-cpu/PiPulse-UU/packages/v0.2.0
+download_dir=$(mktemp -d) &&
+  cd "$download_dir" &&
+  curl -fLO "$base/PiPulse-UU-v0.2.0-pi5-arm64.tar.gz" &&
+  curl -fLO "$base/SHA256SUMS"
+~~~
 
 先安装运行库。只有安装系统软件包需要 `sudo`，不要用 `sudo` 运行插件。
 
