@@ -1,0 +1,99 @@
+#version 450
+#ifdef PP_PORTABLE
+layout(local_size_x=16,local_size_y=8) in;
+shared uint positions[16];
+shared uint colors[16];
+shared uint candidates[128];
+#else
+#extension GL_KHR_shader_subgroup_clustered : require
+// One 256x256 tile per workgroup. Lanes hold 16 independent changed
+// samples in registers. A subgroup tests 16 possible vertical shifts.
+// nv12.comp verifies every RGB pixel of each proposed block.
+layout(local_size_x=16,local_size_y=16) in;
+#endif
+layout(binding=0,std430) readonly buffer Desktop { uint bgrx[]; };
+layout(binding=2,std430) writeonly buffer Vectors { uint motion[]; };
+layout(push_constant) uniform Params {
+    uint prev,curr,w,h,cols,rows,blocks,originX,originY,base;
+} par;
+
+shared uint winners[16];
+void main() {
+#ifdef PP_PORTABLE
+    uint lane=gl_LocalInvocationIndex;
+    if(lane<16u) {
+#else
+    uint lane=gl_SubgroupInvocationID;
+#endif
+    uint x=256u*gl_WorkGroupID.x, y=256u*gl_WorkGroupID.y;
+    uint sx=min(par.w-x,256u),sy=min(par.h-y,256u);
+    x+=((((lane*13u+3u)&31u)*sx)>>5u)&~3u;
+    y+=((lane*16u+((lane*5u+3u)&15u))*sy)>>8u;
+    uint p=y*par.w+x;
+    uint ref=par.prev*4u+p;
+    uint pos=par.curr*4u+p;
+    uint chosen=0u;
+    uint sampleRGB=0u;
+    bool changed=false;
+    for(uint i=0u;i<4u;i++) {
+        uint a=bgrx[pos+i]&0xffffffu;
+        if(!changed && a!=(bgrx[ref+i]&0xffffffu)) {
+            chosen=i;
+            sampleRGB=a;
+            changed=true;
+        }
+    }
+#ifdef PP_PORTABLE
+        positions[lane]=p+chosen;
+        colors[lane]=changed?sampleRGB:0xffffffffu;
+    }
+    barrier();
+    // Each invocation scores two displacements against the same 16 samples.
+    // Lexicographic key: more matches, smaller magnitude, positive sign.
+    uint best=0u;
+    for(int dy=int(lane)-128;dy<128;dy+=128) {
+        uint score=0u;
+        for(uint i=0u;i<16u;i++) {
+            uint q=positions[i]+uint(dy*int(par.w));
+            if(colors[i]!=0xffffffffu && q<par.h*par.w)
+                score+=uint((bgrx[par.prev*4u+q]&0xffffffu)==colors[i]);
+        }
+        uint code=uint(dy+128);
+        if(score!=0u && code!=0u && code!=128u)
+            best=max(best,(score<<16u)|((128u-uint(abs(dy)))<<8u)|code);
+    }
+    candidates[lane]=best;
+    barrier();
+    if(lane<16u) {
+        for(uint i=16u;i<128u;i+=16u)best=max(best,candidates[lane+i]);
+        winners[lane]=best;
+    }
+    barrier();
+    if(lane==0u) {
+        for(uint i=0u;i<16u;i++)best=max(best,winners[i]);
+        motion[gl_WorkGroupID.y*gl_NumWorkGroups.x+gl_WorkGroupID.x]=best&255u;
+    }
+#else
+    int first=int(gl_SubgroupID)*16-128;
+    uint best=0u;
+    for(int i=0;i<16;i++) {
+        int dy=first+i;
+        uint q=p+chosen+uint(dy*int(par.w));
+        uint ok=0u;
+        if(changed && q<par.h*par.w)
+            ok=uint((bgrx[par.prev*4u+q]&0xffffffu)==sampleRGB);
+        uint score=subgroupClusteredAdd(ok,16);
+        uint code=uint(dy+128);
+        uint key=score==0u || code==0u || code==128u?0u:
+                 ((score<<16u)|((128u-uint(abs(dy)))<<8u)|code);
+        best=max(best,key);
+    }
+    if(lane==0u)winners[gl_SubgroupID]=best;
+    barrier();
+    if(gl_SubgroupID==0u) {
+        uint winner=subgroupClusteredMax(winners[lane],16);
+        if(lane==0u)
+            motion[gl_WorkGroupID.y*gl_NumWorkGroups.x+gl_WorkGroupID.x]=winner&255u;
+    }
+#endif
+}

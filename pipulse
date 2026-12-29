@@ -1,0 +1,14 @@
+#!/usr/bin/python3 -I
+"""Compatibility entry point for previous PiPulse UU installations."""
+import os
+from pathlib import Path
+import sys
+
+if __name__ == '__main__':
+    args = sys.argv[1:]
+    if args[:1] == ['uu']:
+        args = args[1:] or ['status']
+    elif args not in (['-h'], ['--help']):
+        sys.exit('请使用 ./uu-pi --help 或 ./pipulse uu --help')
+    entry = Path(__file__).resolve().with_name('uu-pi')
+    os.execv(sys.executable, [sys.executable, '-I', str(entry), *args])

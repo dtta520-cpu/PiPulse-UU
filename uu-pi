@@ -1,0 +1,17 @@
+#!/usr/bin/python3 -I
+"""Manage the PiPulse-UU plug-in from its unpacked installation directory."""
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pulse import uu
+
+
+if __name__ == '__main__':
+    try:
+        uu.main(sys.argv[1:] or ['--help'])
+    except (OSError, ValueError, RuntimeError, AttributeError) as exc:
+        print(f'PiPulse-UU · {exc}', file=sys.stderr)
+        sys.exit(1)
+    except KeyboardInterrupt:
+        sys.exit(130)

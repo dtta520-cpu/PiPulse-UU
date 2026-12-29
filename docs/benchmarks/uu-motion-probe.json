@@ -1,0 +1,191 @@
+{
+  "size": "1024x768",
+  "fps": 60,
+  "rounds": 0,
+  "seconds": 2,
+  "temperature_start": 58.4,
+  "measurements": {},
+  "probes": [
+    {
+      "mode": "gpu",
+      "codec": "H.265",
+      "preference": false,
+      "frames": 86,
+      "keys": [
+        0,
+        30,
+        60,
+        69
+      ],
+      "dimensions": [
+        1024,
+        768
+      ],
+      "observed": "gpu",
+      "fps": 60,
+      "motion": true,
+      "bytes": 11950,
+      "receipt": "PiPulse UU: V3D 7.1.10.2 -> I420 -> CPU x265 ultrafast/4, 1024x768, 60 fps, GOP 30, XShm 1 XDamage 1",
+      "chroma": 420
+    },
+    {
+      "mode": "cpu",
+      "codec": "H.265",
+      "preference": false,
+      "frames": 56,
+      "keys": [
+        0,
+        15,
+        30,
+        39,
+        54
+      ],
+      "dimensions": [
+        1024,
+        768
+      ],
+      "observed": "cpu",
+      "fps": 30,
+      "motion": false,
+      "bytes": 30065,
+      "receipt": "PiPulse UU: NEON -> I420 -> CPU x265 ultrafast/4, 1024x768, 30 fps, GOP 15, XShm 1 XDamage 1",
+      "chroma": 420
+    },
+    {
+      "mode": "gpu",
+      "codec": "H.265",
+      "preference": false,
+      "frames": 56,
+      "keys": [
+        0,
+        15,
+        30,
+        45
+      ],
+      "dimensions": [
+        1024,
+        768
+      ],
+      "observed": "ffmpeg",
+      "fps": 30,
+      "motion": false,
+      "bytes": 25551,
+      "receipt": null,
+      "chroma": 444
+    },
+    {
+      "mode": "gpu",
+      "codec": "H.264",
+      "preference": true,
+      "frames": 56,
+      "keys": [
+        0,
+        15,
+        30,
+        45
+      ],
+      "dimensions": [
+        1024,
+        768
+      ],
+      "observed": "gpu",
+      "fps": 30,
+      "motion": true,
+      "bytes": 15007,
+      "receipt": "PiPulse UU: V3D 7.1.10.2 -> NV12 -> CPU x264 ultrafast/2, 1024x768, 30 fps, GOP 15, XShm 1 XDamage 1",
+      "chroma": 420
+    },
+    {
+      "mode": "gpu",
+      "codec": "H.265",
+      "preference": true,
+      "frames": 56,
+      "keys": [
+        0,
+        15,
+        30,
+        39,
+        54
+      ],
+      "dimensions": [
+        1024,
+        768
+      ],
+      "observed": "gpu",
+      "fps": 30,
+      "motion": true,
+      "bytes": 15538,
+      "receipt": "PiPulse UU: V3D 7.1.10.2 -> I420 -> CPU x265 ultrafast/4, 1024x768, 30 fps, GOP 15, XShm 1 XDamage 1",
+      "chroma": 420
+    },
+    {
+      "mode": "gpu",
+      "codec": "H.265",
+      "preference": false,
+      "frames": 86,
+      "keys": [
+        0,
+        30,
+        60,
+        70
+      ],
+      "dimensions": [
+        356,
+        210
+      ],
+      "observed": "gpu",
+      "fps": 60,
+      "motion": false,
+      "bytes": 13858,
+      "receipt": "PiPulse UU: V3D 7.1.10.2 -> I420 -> CPU x265 ultrafast/4, 356x210, 60 fps, GOP 30, XShm 1 XDamage 1",
+      "chroma": 420
+    },
+    {
+      "mode": "cpu",
+      "codec": "H.265",
+      "preference": false,
+      "frames": 56,
+      "keys": [
+        0,
+        15,
+        30,
+        39,
+        54
+      ],
+      "dimensions": [
+        356,
+        210
+      ],
+      "observed": "cpu",
+      "fps": 30,
+      "motion": false,
+      "bytes": 15414,
+      "receipt": "PiPulse UU: NEON -> I420 -> CPU x265 ultrafast/4, 356x210, 30 fps, GOP 15, XShm 1 XDamage 1",
+      "chroma": 420
+    },
+    {
+      "mode": "gpu",
+      "codec": "H.265",
+      "preference": true,
+      "frames": 56,
+      "keys": [
+        0,
+        15,
+        30,
+        39,
+        54
+      ],
+      "dimensions": [
+        356,
+        210
+      ],
+      "observed": "gpu",
+      "fps": 30,
+      "motion": false,
+      "bytes": 15394,
+      "receipt": "PiPulse UU: V3D 7.1.10.2 -> I420 -> CPU x265 ultrafast/4, 356x210, 30 fps, GOP 15, XShm 1 XDamage 1",
+      "chroma": 420
+    }
+  ],
+  "temperature_end": 57.3
+}

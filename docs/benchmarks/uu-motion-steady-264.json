@@ -1,0 +1,236 @@
+{
+  "size": "1024x768",
+  "fps": 60,
+  "codec": "h264",
+  "tests": {
+    "type": {
+      "v2": {
+        "frames": 126,
+        "keys": [
+          0,
+          30,
+          60,
+          90,
+          120
+        ],
+        "repeats": 33,
+        "numbers": [
+          0,
+          1,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "uv_psnr_db": null,
+        "last_y_db": 54.836,
+        "pause_y_db": null,
+        "y_psnr_db": 52.143,
+        "min_db": 38.072,
+        "mbps": 4.729
+      },
+      "v3": {
+        "frames": 126,
+        "keys": [
+          0,
+          30,
+          60,
+          90,
+          120
+        ],
+        "repeats": 38,
+        "numbers": [
+          0,
+          1,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "uv_psnr_db": null,
+        "last_y_db": 55.079,
+        "pause_y_db": null,
+        "y_psnr_db": 51.952,
+        "min_db": 38.072,
+        "mbps": 4.434
+      }
+    },
+    "mix": {
+      "v2": {
+        "frames": 126,
+        "keys": [
+          0,
+          30,
+          60,
+          90,
+          120
+        ],
+        "repeats": 4,
+        "numbers": [
+          7,
+          8,
+          12,
+          13
+        ],
+        "uv_psnr_db": null,
+        "last_y_db": 54.702,
+        "pause_y_db": 52.199,
+        "y_psnr_db": 50.862,
+        "min_db": 38.072,
+        "mbps": 6.286
+      },
+      "v3": {
+        "frames": 126,
+        "keys": [
+          0,
+          30,
+          60,
+          90,
+          120
+        ],
+        "repeats": 9,
+        "numbers": [
+          2,
+          3,
+          6,
+          7,
+          8,
+          11,
+          12,
+          13,
+          14
+        ],
+        "uv_psnr_db": null,
+        "last_y_db": 54.698,
+        "pause_y_db": 51.813,
+        "y_psnr_db": 50.946,
+        "min_db": 38.072,
+        "mbps": 6.094
+      }
+    },
+    "edge": {
+      "v2": {
+        "frames": 126,
+        "keys": [
+          0,
+          30,
+          60,
+          90,
+          120
+        ],
+        "repeats": 45,
+        "numbers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "uv_psnr_db": null,
+        "last_y_db": 54.86,
+        "pause_y_db": null,
+        "y_psnr_db": 52.093,
+        "min_db": 38.072,
+        "mbps": 4.456
+      },
+      "v3": {
+        "frames": 126,
+        "keys": [
+          0,
+          30,
+          60,
+          90,
+          120
+        ],
+        "repeats": 52,
+        "numbers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "uv_psnr_db": null,
+        "last_y_db": 54.102,
+        "pause_y_db": null,
+        "y_psnr_db": 52.051,
+        "min_db": 38.072,
+        "mbps": 4.257
+      }
+    },
+    "idle": {
+      "v2": {
+        "frames": 126,
+        "keys": [
+          0,
+          30,
+          60,
+          90,
+          120
+        ],
+        "repeats": 0,
+        "numbers": [],
+        "uv_psnr_db": null,
+        "last_y_db": 43.109,
+        "pause_y_db": null,
+        "y_psnr_db": 46.462,
+        "min_db": 38.072,
+        "mbps": 4.414
+      },
+      "v3": {
+        "frames": 126,
+        "keys": [
+          0,
+          30,
+          60,
+          90,
+          120
+        ],
+        "repeats": 0,
+        "numbers": [],
+        "uv_psnr_db": null,
+        "last_y_db": 44.504,
+        "pause_y_db": null,
+        "y_psnr_db": 46.315,
+        "min_db": 38.072,
+        "mbps": 4.207
+      }
+    }
+  }
+}

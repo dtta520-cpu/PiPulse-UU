@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.tar.gz binary
+*.tar.xz binary
+*.png binary
+native/motion/vendor/** linguist-vendored
+native/hevc_motion_data.h linguist-generated
+native/hevc_repeat_data.h linguist-generated
+docs/benchmarks/*.json linguist-generated
+licenses/** -text -whitespace
